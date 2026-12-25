@@ -15,7 +15,7 @@
 
 ## Key findings
 1. **The ads work.** Conversion rose from 1.785% to 2.555%, and even the low end of the confidence interval is clearly positive.
-2. **They work on every day and time band.** Lift is positive on all 7 days and in all 4 time bands (Thursday and Sunday are not clearly different from zero). Each day has only about 2,900 to 3,900 PSA users, so day-by-day differences are noisy and should not be over-read.
+2. Observed lift is positive across all 7 days and 4 time bands, but Thursday and Sunday are not statistically significant. Day-by-day differences should be interpreted cautiously.
 3. **Repeated exposure seems to matter (exploratory).** Users who saw 1-20 ads (66% of the ad group) show no lift (-0.02 pp), yet they received 21% of all impressions. Lift starts at 21-50 ads (+0.74 pp) and is largest at 51-100 ads (+5.86 pp, 0.84 extra conversions per 1,000 ads).
 4. **Impressions are very uneven:** the top 10% of users receive 47.1% of all ad impressions.
 5. **Break-even value per conversion is about $16** (assumes CPM $5 and free PSA impressions). For 100,000 users: a $10 conversion loses money (ROI -38%), $25 gives ROI +55%, $50 gives +210%.
@@ -76,17 +76,22 @@ The SQL results match the notebook (for example 2.555% vs 1.785%, lift 0.769 pp,
 - ROI depends on assumed cost and conversion value; no real cost or revenue data was available.
 
 ## Project structure
+
 Marketing-AB-Testing/
+│
 ├── dashboard/
 │   ├── Marketing_AB.pbix
 │   ├── marketing_overview.png
 │   └── campaign_analysis.png
+│
 ├── images/
 │   ├── 01_conversion.png
 │   ├── 02_day_hour.png
 │   └── 03_exposure.png
+│
 ├── data/
 │   └── README.md
+│
 ├── .gitignore
 ├── Market.sql
 ├── README.md
