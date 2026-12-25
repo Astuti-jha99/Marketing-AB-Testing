@@ -77,6 +77,7 @@ The SQL results match the notebook (for example 2.555% vs 1.785%, lift 0.769 pp,
 
 ## Project structure
 
+```text
 Marketing-AB-Testing/
 │
 ├── dashboard/
@@ -97,6 +98,10 @@ Marketing-AB-Testing/
 ├── README.md
 ├── ab-test-marketing.ipynb
 └── requirements.txt
-**To run the notebook:** `pip install -r requirements.txt`, put `marketing_AB.csv` in `data/`, open the notebook and "Run All".
-**SQL:** import `marketing_AB.csv` into a SQL Server table named `marketing_AB` (drop the extra index column), then run `sql/Market.sql`.
-**Dashboard:** open `Marketing_AB.pbix` in Power BI Desktop.
+```
+
+**To run the notebook:** `pip install -r requirements.txt`, put `marketing_AB.csv` in `data/`, open the notebook and click "Run All".
+
+**SQL:** Import `marketing_AB.csv` into a SQL Server table named `marketing_AB`, then run `Market.sql`.
+
+**Dashboard:** Open `dashboard/Marketing_AB.pbix` in Power BI Desktop.
