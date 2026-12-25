@@ -22,20 +22,21 @@
 
 ## Recommendations
 1. Keep the campaign **if one extra purchase is worth more than about $16** in profit; check this with the real CPM and margin.
-2. Avoid making budget decisions based only on day or hour differences, as some segment results are statistically uncertain.3. Run a **frequency test** (for example, move spend from users who see few ads towards the 51-100 ad range) before changing the budget.
+2. Avoid making budget decisions based only on day or hour differences, as some segment results are statistically uncertain.
+3. Run a **frequency test** (for example, move spend from users who see few ads towards the 51-100 ad range) before changing the budget.
 4. Check whether very heavy exposure (100+ ads) is still efficient.
 5. In the next experiment, use a larger control group (e.g. 50/50), record user history before the test, and log real ad cost and revenue per purchase.
 
 ## What is in this project
 | Part | What it does | File |
 |---|---|---|
-| **Python** | Full analysis: data checks, lift, confidence interval, z-test, day/hour/exposure segments, ROI | `notebooks/ab-test-marketing.ipynb` |
-| **SQL Server** | 9 queries that reproduce the key numbers (data checks, conversion rates, lift, day/hour/ad bands, top 10% share, break-even) | `sql/Market.sql` |
+| **Python** | Full analysis: data checks, lift, confidence interval, z-test, day/hour/exposure segments, ROI | `ab-test-marketing.ipynb` |
+| **SQL Server** | 9 queries that reproduce the key numbers (data checks, conversion rates, lift, day/hour/ad bands, top 10% share, break-even) | `Market.sql` |
 | **Power BI** | 2-page dashboard for business users | `dashboard/Marketing_AB.pbix` |
 
 The SQL results match the notebook (for example 2.555% vs 1.785%, lift 0.769 pp, top 10% share 47.1%, break-even $16.13).
 
-## SQL queries (`sql/Market.sql`)
+## SQL queries (`Market.sql`)
 1. Row count, missing values, duplicate user IDs
 2. Users and share per test group
 3. Conversions and conversion rate per group
@@ -75,13 +76,22 @@ The SQL results match the notebook (for example 2.555% vs 1.785%, lift 0.769 pp,
 - ROI depends on assumed cost and conversion value; no real cost or revenue data was available.
 
 ## Project structure
-```
-notebooks/   ab-test-marketing.ipynb   (Python analysis, charts, findings)
-sql/         Market.sql                (9 SQL Server queries)
-dashboard/   Marketing_AB.pbix, marketing_overview.png, campaign_analysis.png
-images/      charts from the notebook
-data/        place marketing_AB.csv here (not committed, see data/README.md)
-```
+Marketing-AB-Testing/
+├── dashboard/
+│   ├── Marketing_AB.pbix
+│   ├── marketing_overview.png
+│   └── campaign_analysis.png
+├── images/
+│   ├── 01_conversion.png
+│   ├── 02_day_hour.png
+│   └── 03_exposure.png
+├── data/
+│   └── README.md
+├── .gitignore
+├── Market.sql
+├── README.md
+├── ab-test-marketing.ipynb
+└── requirements.txt
 **To run the notebook:** `pip install -r requirements.txt`, put `marketing_AB.csv` in `data/`, open the notebook and "Run All".
 **SQL:** import `marketing_AB.csv` into a SQL Server table named `marketing_AB` (drop the extra index column), then run `sql/Market.sql`.
 **Dashboard:** open `Marketing_AB.pbix` in Power BI Desktop.
