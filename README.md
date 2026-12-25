@@ -22,8 +22,7 @@
 
 ## Recommendations
 1. Keep the campaign **if one extra purchase is worth more than about $16** in profit; check this with the real CPM and margin.
-2. Do not restrict ads to certain days or hours; the ads work throughout the week.
-3. Run a **frequency test** (for example, move spend from users who see few ads towards the 51-100 ad range) before changing the budget.
+2. Avoid making budget decisions based only on day or hour differences, as some segment results are statistically uncertain.3. Run a **frequency test** (for example, move spend from users who see few ads towards the 51-100 ad range) before changing the budget.
 4. Check whether very heavy exposure (100+ ads) is still efficient.
 5. In the next experiment, use a larger control group (e.g. 50/50), record user history before the test, and log real ad cost and revenue per purchase.
 
